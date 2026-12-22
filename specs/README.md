@@ -1,3 +1,3 @@
-# Specs
+# Planes de prueba
 
-This is a directory for test plans.
+Aquí se guardan los planes que escribe el agente planificador. Cada escenario indica el archivo de prueba que le corresponde.

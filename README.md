@@ -32,7 +32,13 @@ Todos son ficticios. El pago es simulado y no se cobra nada.
 - `store/`: la tienda (Express, con los datos en memoria)
 - `tests/`: las pruebas, en un archivo por área de la tienda (`*.spec.ts`)
 - `tests/pages/`: los page objects, que reúnen los localizadores y las acciones de cada página
+- `tests/generated/`: las pruebas que partieron de los agentes de IA
+- `specs/`: los planes de prueba de los agentes
 - `tests/fixtures.ts`: entrega los page objects a cada prueba
+
+## IA y agentes
+
+Los agentes de Playwright planean, generan y reparan pruebas. [Cómo se usó la IA](docs/agentes-ia.md) muestra qué propusieron, qué se corrigió y el defecto real que encontraron.
 
 ## Seguridad
 
@@ -42,5 +48,5 @@ Las medidas del proyecto y la forma de reportar un problema están en [SECURITY.
 
 - [x] Tienda de demostración y primera prueba
 - [x] Pruebas del flujo completo de compra y de los casos de error
-- [ ] Agentes de Playwright para planear, generar y reparar pruebas
+- [x] Agentes de Playwright para planear, generar y reparar pruebas
 - [ ] GitHub Actions y reporte publicado
