@@ -6,6 +6,7 @@ export class CheckoutPage {
   readonly confirmation: Locator;
   readonly orderNumber: Locator;
   readonly orderItems: Locator;
+  readonly shippingAddress: Locator;
 
   constructor(private readonly page: Page) {
     this.heading = page.getByRole('heading', { name: 'Pago', level: 1 });
@@ -13,6 +14,7 @@ export class CheckoutPage {
     this.confirmation = page.getByRole('heading', { name: '¡Gracias por tu compra!' });
     this.orderNumber = page.getByText(/^Pedido TD-[0-9A-F]{8}$/);
     this.orderItems = page.getByRole('list', { name: 'Productos del pedido' }).getByRole('listitem');
+    this.shippingAddress = page.getByText('Envío a: Ana Prueba, Calle Ficticia 123');
   }
 
   async goto() {

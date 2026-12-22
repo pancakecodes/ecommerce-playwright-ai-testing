@@ -57,6 +57,13 @@ export function sessionMiddleware(req: Request, res: Response, next: NextFunctio
   next();
 }
 
+/** Forgets everything about the visit, including past orders and their addresses. */
+export function endSession(req: Request, res: Response): void {
+  const id = readSessionId(req);
+  if (id) sessions.delete(id);
+  res.clearCookie(COOKIE);
+}
+
 /** Called on login, so an ID that someone else planted or saw before stops working. */
 export function renewSessionId(req: Request, res: Response): void {
   const oldId = readSessionId(req);

@@ -2,7 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import express, { type Response } from 'express';
 import { findProduct, searchProducts } from './catalog.ts';
-import { cartLines, renewSessionId, sessionMiddleware, totalCents } from './session.ts';
+import { cartLines, endSession, renewSessionId, sessionMiddleware, totalCents } from './session.ts';
 import * as views from './views.ts';
 
 // Public credentials for a fictional account. They protect nothing.
@@ -45,6 +45,11 @@ app.use((_req, res, next) => {
 app.use(express.static(fileURLToPath(new URL('./public', import.meta.url))));
 app.use(express.urlencoded({ extended: false }));
 app.use(sessionMiddleware);
+app.use((_req, res, next) => {
+  // Pages show personal data, so the back button must not bring them back after logout.
+  res.set('Cache-Control', 'no-store');
+  next();
+});
 
 app.get('/', (req, res) => {
   const form = {
@@ -122,8 +127,8 @@ app.post('/ingresar', (req, res) => {
   res.redirect(303, next);
 });
 
-app.post('/salir', (_req, res) => {
-  delete res.locals.session.userName;
+app.post('/salir', (req, res) => {
+  endSession(req, res);
   res.redirect(303, '/');
 });
 
