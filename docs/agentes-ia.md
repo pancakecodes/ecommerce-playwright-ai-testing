@@ -35,6 +35,4 @@ Para probarlo, se cambió temporalmente el botón «Agregar al carrito» por «A
 
 ## Usarlos con Claude Code
 
-Abre el proyecto en Claude Code, acepta el servidor `playwright-test` y pide, por ejemplo:
-
-> Usa el agente playwright-test-planner para planear pruebas del pago. Parte de tests/seed.spec.ts.
+Los pasos y un ejemplo para cada agente están en el [README](../README.md#cómo-probar-los-agentes-de-ia).
