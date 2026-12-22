@@ -30,11 +30,13 @@ Todos son ficticios. El pago es simulado y no se cobra nada.
 ## Estructura
 
 - `store/`: la tienda (Express, con los datos en memoria)
-- `tests/`: las pruebas de Playwright
+- `tests/`: las pruebas, en un archivo por área de la tienda (`*.spec.ts`)
+- `tests/pages/`: los page objects, que reúnen los localizadores y las acciones de cada página
+- `tests/fixtures.ts`: entrega los page objects a cada prueba
 
 ## Avance
 
 - [x] Tienda de demostración y primera prueba
-- [ ] Pruebas del flujo completo de compra y de los casos de error
+- [x] Pruebas del flujo completo de compra y de los casos de error
 - [ ] Agentes de Playwright para planear, generar y reparar pruebas
 - [ ] GitHub Actions y reporte publicado
