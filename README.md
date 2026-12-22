@@ -1,1 +1,1 @@
-# Automation_testing_Amazon
+# ecommerce-playwright-ai-testing
