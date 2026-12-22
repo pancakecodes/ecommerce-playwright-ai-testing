@@ -14,5 +14,5 @@ La tienda es ficticia y está hecha para ejecutarse solo en tu computadora. No l
 - Las páginas usan una política de seguridad de contenido que no permite ejecutar scripts.
 - La sesión cambia de identificador al iniciar sesión, y su cookie no es accesible desde JavaScript.
 - Las dependencias no ejecutan código al instalarse, y cada pull request revisa sus vulnerabilidades y firmas.
-- GitHub Actions usa permisos de solo lectura y acciones fijadas a un commit.
+- GitHub Actions usa acciones fijadas a un commit y permisos de solo lectura. La única excepción es el trabajo que publica el reporte desde `main`.
 - Las claves van en un archivo `.env`, que Git ignora, o en los secretos de GitHub. Nunca van en el código.
