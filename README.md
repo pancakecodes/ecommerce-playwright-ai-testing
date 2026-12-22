@@ -1,6 +1,32 @@
-# ecommerce-playwright-ai-testing
+# Pruebas E2E con Playwright, TypeScript y agentes de IA
 
-Pruebas end-to-end de una tienda en línea ficticia con [Playwright](https://playwright.dev) y TypeScript. La tienda está incluida en el repositorio, así que las pruebas no dependen de ningún sitio externo.
+[![Pruebas](https://github.com/pancakecodes/ecommerce-playwright-ai-testing/actions/workflows/pruebas.yml/badge.svg?branch=main)](https://github.com/pancakecodes/ecommerce-playwright-ai-testing/actions/workflows/pruebas.yml)
+[![Seguridad](https://github.com/pancakecodes/ecommerce-playwright-ai-testing/actions/workflows/seguridad.yml/badge.svg?branch=main)](https://github.com/pancakecodes/ecommerce-playwright-ai-testing/actions/workflows/seguridad.yml)
+
+Proyecto de QA Automation que prueba una tienda en línea ficticia, desde la búsqueda hasta la confirmación del pago. La tienda está incluida, así que todo se puede ejecutar en local sin depender de sitios externos.
+
+**[Ver el reporte de la última ejecución](https://pancakecodes.github.io/ecommerce-playwright-ai-testing/)** · **[Ver cómo se usó la IA](docs/agentes-ia.md)**
+
+> **In English:** end-to-end test suite for a self-contained demo store, built with Playwright and TypeScript. It covers the full purchase flow, error cases and security checks, runs on GitHub Actions, and documents how AI agents planned, generated and repaired tests, including what they got wrong.
+
+## Qué se prueba
+
+| Área | Ejemplos |
+| --- | --- |
+| [Catálogo](tests/catalog.spec.ts) | Búsqueda sin acentos, filtros combinados, orden y productos agotados |
+| [Carrito](tests/cart.spec.ts) | Totales, cambios de cantidad y límite de existencias |
+| [Inicio de sesión](tests/login.spec.ts) | Acceso, salida y credenciales incorrectas |
+| [Compra](tests/checkout.spec.ts) | Flujo completo, tarjeta rechazada y tarjeta no válida |
+| [Seguridad](tests/security.spec.ts) | Inyección de HTML, redirecciones externas y pedidos de otras personas |
+| [Casos hallados con IA](tests/generated) | Privacidad al cerrar sesión, cantidades y navegación |
+
+## Decisiones de diseño
+
+- **Tienda propia:** las pruebas son repetibles, no hay CAPTCHA y el pago es simulado.
+- **Page objects con fixtures:** cada prueba recibe las páginas que necesita, y los localizadores se mantienen en un solo lugar.
+- **Localizadores por rol y etiqueta:** buscan los elementos como los percibe una persona, sin depender de clases CSS.
+- **Pruebas independientes:** cada una tiene su sesión y su carrito, por eso corren en paralelo.
+- **IA con revisión:** los agentes proponen, pero no pueden cambiar un valor esperado para que una prueba pase.
 
 ## Cómo ejecutarlo
 
@@ -12,13 +38,17 @@ npx playwright install chromium
 npm test
 ```
 
-Playwright inicia la tienda automáticamente. `npm run report` abre el reporte de la última ejecución y `npm run test:ui` abre el modo interactivo.
+Playwright inicia la tienda automáticamente.
 
-Para usar la tienda a mano, ejecuta `npm run store` y abre http://localhost:3000.
+| Comando | Para qué sirve |
+| --- | --- |
+| `npm run test:ui` | Abrir el modo interactivo |
+| `npm run report` | Ver el último reporte |
+| `npm run store` | Usar la tienda en http://localhost:3000 |
 
-## Datos de prueba
+### Datos de prueba
 
-Todos son ficticios. El pago es simulado y no se cobra nada.
+Todos son ficticios y no se cobra nada.
 
 | Dato | Valor |
 | --- | --- |
@@ -29,24 +59,12 @@ Todos son ficticios. El pago es simulado y no se cobra nada.
 
 ## Estructura
 
-- `store/`: la tienda (Express, con los datos en memoria)
-- `tests/`: las pruebas, en un archivo por área de la tienda (`*.spec.ts`)
-- `tests/pages/`: los page objects, que reúnen los localizadores y las acciones de cada página
+- `store/`: la tienda, hecha con Express y con los datos en memoria
+- `tests/`: las pruebas, en un archivo por área
+- `tests/pages/`: los page objects
+- `tests/fixtures.ts`: entrega los page objects a cada prueba
 - `tests/generated/`: las pruebas que partieron de los agentes de IA
 - `specs/`: los planes de prueba de los agentes
-- `tests/fixtures.ts`: entrega los page objects a cada prueba
+- `.github/workflows/`: las pruebas y la revisión de dependencias en cada pull request
 
-## IA y agentes
-
-Los agentes de Playwright planean, generan y reparan pruebas. [Cómo se usó la IA](docs/agentes-ia.md) muestra qué propusieron, qué se corrigió y el defecto real que encontraron.
-
-## Seguridad
-
-Las medidas del proyecto y la forma de reportar un problema están en [SECURITY.md](SECURITY.md).
-
-## Avance
-
-- [x] Tienda de demostración y primera prueba
-- [x] Pruebas del flujo completo de compra y de los casos de error
-- [x] Agentes de Playwright para planear, generar y reparar pruebas
-- [ ] GitHub Actions y reporte publicado
+La forma de reportar un problema de seguridad está en [SECURITY.md](SECURITY.md).
