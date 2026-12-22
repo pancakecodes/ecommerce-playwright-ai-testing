@@ -35,18 +35,33 @@ const MAX_SESSIONS = 1000;
 // run in parallel without sharing carts, and a restart leaves a clean store.
 const sessions = new Map<string, Session>();
 
+function readSessionId(req: Request): string | undefined {
+  return req.headers.cookie?.match(/(?:^|;\s*)sid=([^;]+)/)?.[1];
+}
+
+function saveSession(res: Response, session: Session): void {
+  const id = randomUUID();
+  sessions.set(id, session);
+  if (sessions.size > MAX_SESSIONS) sessions.delete(sessions.keys().next().value!);
+  res.cookie(COOKIE, id, { httpOnly: true, sameSite: 'lax' });
+}
+
 export function sessionMiddleware(req: Request, res: Response, next: NextFunction): void {
-  const id = req.headers.cookie?.match(/(?:^|;\s*)sid=([^;]+)/)?.[1];
+  const id = readSessionId(req);
   let session = id ? sessions.get(id) : undefined;
   if (!session) {
     session = { cart: new Map(), orders: [] };
-    const newId = randomUUID();
-    sessions.set(newId, session);
-    if (sessions.size > MAX_SESSIONS) sessions.delete(sessions.keys().next().value!);
-    res.cookie(COOKIE, newId, { httpOnly: true, sameSite: 'lax' });
+    saveSession(res, session);
   }
   res.locals.session = session;
   next();
+}
+
+/** Called on login, so an ID that someone else planted or saw before stops working. */
+export function renewSessionId(req: Request, res: Response): void {
+  const oldId = readSessionId(req);
+  if (oldId) sessions.delete(oldId);
+  saveSession(res, res.locals.session);
 }
 
 export function cartLines(session: Session): OrderLine[] {

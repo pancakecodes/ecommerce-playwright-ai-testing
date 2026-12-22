@@ -2,7 +2,7 @@ import { randomUUID } from 'node:crypto';
 import { fileURLToPath } from 'node:url';
 import express, { type Response } from 'express';
 import { findProduct, searchProducts } from './catalog.ts';
-import { cartLines, sessionMiddleware, totalCents } from './session.ts';
+import { cartLines, renewSessionId, sessionMiddleware, totalCents } from './session.ts';
 import * as views from './views.ts';
 
 // Public credentials for a fictional account. They protect nothing.
@@ -32,6 +32,16 @@ function render(res: Response, title: string, body: string, status = 200, query 
 
 export const app = express();
 app.disable('x-powered-by');
+app.use((_req, res, next) => {
+  // The store has no client-side JavaScript, so the policy allows no scripts at all.
+  res.set({
+    'Content-Security-Policy':
+      "default-src 'none'; style-src 'self'; img-src 'self' data:; form-action 'self'; base-uri 'none'; frame-ancestors 'none'",
+    'X-Content-Type-Options': 'nosniff',
+    'Referrer-Policy': 'same-origin',
+  });
+  next();
+});
 app.use(express.static(fileURLToPath(new URL('./public', import.meta.url))));
 app.use(express.urlencoded({ extended: false }));
 app.use(sessionMiddleware);
@@ -107,6 +117,7 @@ app.post('/ingresar', (req, res) => {
     const error = 'El correo o la contraseña no son correctos.';
     return render(res, 'Iniciar sesión', views.loginView(next, email, error), 401);
   }
+  renewSessionId(req, res);
   res.locals.session.userName = DEMO_USER.name;
   res.redirect(303, next);
 });

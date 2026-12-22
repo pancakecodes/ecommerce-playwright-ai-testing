@@ -34,6 +34,10 @@ Todos son ficticios. El pago es simulado y no se cobra nada.
 - `tests/pages/`: los page objects, que reúnen los localizadores y las acciones de cada página
 - `tests/fixtures.ts`: entrega los page objects a cada prueba
 
+## Seguridad
+
+Las medidas del proyecto y la forma de reportar un problema están en [SECURITY.md](SECURITY.md).
+
 ## Avance
 
 - [x] Tienda de demostración y primera prueba
