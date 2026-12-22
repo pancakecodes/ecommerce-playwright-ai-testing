@@ -1,18 +1,20 @@
 // spec: specs/casos-faltantes.md
 // seed: tests/seed.spec.ts
 
-import { expect, test } from '@playwright/test';
+import { expect, test } from '../fixtures.ts';
 
 test.describe('Cantidades del carrito', () => {
-  test('agregar dos veces el mismo producto suma las unidades', async ({ page }) => {
+  test('agregar dos veces el mismo producto suma las unidades', async ({ product, cart }) => {
     // 1. Agregar las mancuernas al carrito
-    await page.goto('http://localhost:3000/producto/mancuernas');
-    await page.locator('role=button[name=\'Agregar al carrito\']').click();
+    await product.goto('mancuernas');
+    await product.addToCart();
+    await expect(cart.quantity('Par de mancuernas')).toHaveValue('1');
 
     // 2. Volver al producto y agregarlo otra vez
-    await page.goto('http://localhost:3000/producto/mancuernas');
-    await page.locator('role=button[name=\'Agregar al carrito\']').click();
-    await expect(page.locator('role=spinbutton[name=\'Cantidad de Par de mancuernas\']')).toHaveValue('2');
-    await expect(page.getByText('Total: $')).toBeVisible();
+    await product.goto('mancuernas');
+    await product.addToCart();
+    await expect(cart.row('Par de mancuernas')).toHaveCount(1);
+    await expect(cart.quantity('Par de mancuernas')).toHaveValue('2');
+    await expect(cart.total).toHaveText('Total: $84.00');
   });
 });
